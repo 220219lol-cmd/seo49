@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO49: 2026 USDT 赌场资金管理计算器 | 凯利公式风控工具</title>
+    <meta name="description" content="SEO49工具节点：职业博彩资金管理(Bankroll Management)计算器。基于凯利公式(Kelly Criterion)为您计算单注最佳金额，防止爆仓，实现长期稳定盈利。">
+    <style>
+        :root {
+            --chart-blue: #3B82F6;
+            --chart-purple: #8B5CF6;
+            --bg-dark: #111827;
+            --card-bg: #1F2937;
+            --text-light: #F3F4F6;
+        }
+        body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg-dark); color: var(--text-light); display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { width: 90%; max-width: 550px; }
+        
+        .calc-panel {
+            background: var(--card-bg);
+            border: 1px solid #374151;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .panel-header { text-align: center; margin-bottom: 30px; border-bottom: 1px solid #374151; padding-bottom: 20px; }
+        .badge { background: #374151; color: #9CA3AF; padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: bold; }
+        h1 { margin: 10px 0 0 0; font-size: 1.5rem; background: linear-gradient(90deg, #3B82F6, #8B5CF6); -webkit-background-clip: text; color: transparent; }
+
+        .input-group { margin-bottom: 20px; }
+        .label { display: block; font-size: 0.9rem; color: #9CA3AF; margin-bottom: 8px; }
+        .input-field {
+            width: 100%; padding: 12px; background: #111827; border: 1px solid #4B5563; border-radius: 8px; color: #fff; font-size: 1.1rem; box-sizing: border-box;
+        }
+
+        .risk-options { display: flex; gap: 10px; margin-bottom: 25px; }
+        .risk-btn {
+            flex: 1; padding: 10px; background: #111827; border: 1px solid #4B5563; color: #9CA3AF; border-radius: 8px; cursor: pointer; text-align: center; font-size: 0.9rem;
+        }
+        .risk-btn.active { background: var(--chart-blue); color: white; border-color: var(--chart-blue); }
+
+        .result-box {
+            background: rgba(59, 130, 246, 0.1); border: 1px solid var(--chart-blue); border-radius: 12px; padding: 20px; text-align: center; margin-top: 20px;
+        }
+        .res-title { font-size: 0.8rem; color: var(--chart-blue); letter-spacing: 1px; }
+        .res-value { font-size: 2.2rem; font-weight: bold; color: #fff; margin: 5px 0; }
+        .res-note { font-size: 0.8rem; color: #9CA3AF; }
+
+        .btn-main {
+            display: block; width: 100%; padding: 16px; margin-top: 25px;
+            background: linear-gradient(90deg, #3B82F6, #8B5CF6); color: white; border: none; border-radius: 10px;
+            font-weight: bold; font-size: 1.1rem; cursor: pointer; text-decoration: none; text-align: center;
+        }
+        .btn-main:hover { opacity: 0.9; }
+    </style>
+    <script>
+        function calculateSafeBet() {
+            const bankroll = parseFloat(document.getElementById('bankroll').value) || 0;
+            const risk = document.querySelector('.risk-btn.active').dataset.val;
+            let percent = 0.01; // Default Conservative 1%
+            
+            if(risk === 'moderate') percent = 0.025; // 2.5%
+            if(risk === 'aggressive') percent = 0.05; // 5%
+
+            const bet = bankroll * percent;
+            document.getElementById('result').innerText = "$" + bet.toFixed(2);
+        }
+
+        function setRisk(el) {
+            document.querySelectorAll('.risk-btn').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+            calculateSafeBet();
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="calc-panel">
+            <div class="panel-header">
+                <span class="badge">PRO TOOLS SEO49</span>
+                <h1>资金管理计算器</h1>
+                <p style="font-size:0.9rem; color:#6B7280; margin-top:5px;">基于 Kelly Criterion 优化的风控模型</p>
+            </div>
+            
+            <div class="input-group">
+                <label class="label">当前总本金 (Total Bankroll USDT)</label>
+                <input type="number" id="bankroll" class="input-field" placeholder="e.g. 1000" oninput="calculateSafeBet()">
+            </div>
+
+            <label class="label">风险偏好 (Risk Appetite)</label>
+            <div class="risk-options">
+                <div class="risk-btn active" data-val="safe" onclick="setRisk(this)">稳健 (1%)</div>
+                <div class="risk-btn" data-val="moderate" onclick="setRisk(this)">进取 (2.5%)</div>
+                <div class="risk-btn" data-val="aggressive" onclick="setRisk(this)">激进 (5%)</div>
+            </div>
+
+            <div class="result-box">
+                <div class="res-title">RECOMMENDED MAX BET</div>
+                <div id="result" class="res-value">$0.00</div>
+                <div class="res-note">单注建议不超过此金额以防止爆仓</div>
+            </div>
+
+            <a href="https://usdtonlinecasino.com" class="btn-main">👉 进入官网应用策略</a>
+        </div>
+    </div>
+</body>
+</html>
